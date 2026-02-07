@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>American Food Project</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo">🍔 American Food</div>
+  <ul class="nav-menu">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#chef">Chef</a></li>
+    <li><a href="#komentar">Komentar</a></li>
+  </ul>
+</nav>
+
+<section id="home" class="page active">
+  <div class="hero-content">
+
+    <!-- FOTO KIRI -->
+    <div class="hero-image">
+      <img src="hand-drawn-american-cuisine_52683-83633.avif" alt="American Food">
+    </div>
+
+    <!-- TEKS KANAN -->
+    <div class="hero-text">
+      <h1>American Food Project</h1>
+    </div>
+
+  </div>
+
+<div class="info-section">
+    <h2>American Cuisine</h2>
+    <p>Masakan Amerika memiliki kekayaan budaya dan tradisi yang kaya, dengan berbagai jenis makanan yang mencerminkan keberagaman etnis dan budaya di negara ini.</p>
+
+  <div class="info-section">
+    <h2>Tentang Proyek Kami</h2>
+    <div class="info-container">
+      <div class="info-card">
+        <h3>🍔 Menu Autentik</h3>
+        <p>Kami menyajikan resep asli dari Amerika dengan bahan-bahan berkualitas premium.</p>
+      </div>
+      <div class="info-card">
+        <h3>👨‍🍳 Tim Profesional</h3>
+        <p>Dikelola oleh tim chef berpengalaman yang ahli di bidang masakan Amerika.</p>
+      </div>
+      <div class="info-card">
+        <h3>⭐ Rasa Terbaik</h3>
+        <p>Setiap hidangan dibuat dengan cinta dan perhatian terhadap detail.</p>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu" class="page">
+  <h1 style="text-align: center; margin: 40px 0;">Menu Kami</h1>
+  <p style="text-align: center; font-size: 16px; color: #666; margin-bottom: 30px;">Klik pada menu untuk melihat resep lengkap dan langkah-langkah pembuatannya</p>
+
+  <!-- MENU GRID -->
+  <div class="menu-grid">
+    <!-- KENTANG GORENG -->
+    <div class="menu-card" data-menu="fries">
+      <img src="021248500_1440846143-header_chiantilvpa_com.jpg" alt="Kentang Goreng" class="menu-card-img">
+      <h3>Kentang Goreng</h3>
+      <p class="menu-description">Kentang goreng renyah khas Amerika</p>
+      <button class="menu-btn">Lihat Resep</button>
+    </div>
+
+    <!-- BURGER -->
+    <div class="menu-card" data-menu="burger">
+      <img src="Homemade-Beef-Burgers-4-768x1024.webp" alt="Burger Amerika" class="menu-card-img">
+      <h3>Burger Amerika</h3>
+      <p class="menu-description">Burger daging sapi dengan topping premium</p>
+      <button class="menu-btn">Lihat Resep</button>
+    </div>
+
+    <!-- CHEESECAKE -->
+    <div class="menu-card" data-menu="cheesecake">
+      <img src="id5765581-cheesecake-1080x720.webp" alt="NYC Cheesecake" class="menu-card-img">
+      <h3>NYC Cheesecake</h3>
+      <p class="menu-description">Kue keju New York yang lembut dan creamy</p>
+      <button class="menu-btn">Lihat Resep</button>
+    </div>
+
+    <!-- CHICKEN WINGS -->
+    <div class="menu-card" data-menu="wings">
+      <img src="spicy-chicken-wing-lsbc48fyuZDGC.jpg" alt="Chicken Wings" class="menu-card-img">
+      <h3>Chicken Wings</h3>
+      <p class="menu-description">Sayap ayam crispy dengan saus spesial</p>
+      <button class="menu-btn">Lihat Resep</button>
+    </div>
+
+    <!-- HOTDOG -->
+    <div class="menu-card" data-menu="hotdog">
+      <img src="638ae108d89f0.jpg" alt="Hotdog Amerika" class="menu-card-img">
+      <h3>Hotdog Amerika</h3>
+      <p class="menu-description">Hotdog klasik dengan toppings pilihan</p>
+      <button class="menu-btn">Lihat Resep</button>
+    </div>
+
+    <!-- DONUT -->
+    <div class="menu-card" data-menu="donut">
+      <img src="baked_donut_recipe_featured.webp" alt="Donuts" class="menu-card-img">
+      <h3>Donuts</h3>
+      <p class="menu-description">Donat empuk dengan berbagai pilihan topping</p>
+      <button class="menu-btn">Lihat Resep</button>
+    </div>
+  </div>
+
+  <!-- DETAIL MODAL -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-content">
+      <button class="close-modal">&times;</button>
+      
+      <div class="recipe-detail">
+        <img id="recipeImage" src="" alt="Menu" class="recipe-image">
+        <h2 id="recipeName"></h2>
+        
+        <div class="recipe-info">
+          <div class="recipe-section">
+            <h3>🥘 Bahan-Bahan</h3>
+            <ul id="ingredientsList"></ul>
+          </div>
+
+          <div class="recipe-section">
+            <h3>👨‍🍳 Langkah-Langkah Pembuatan</h3>
+            <ol id="stepsList"></ol>
+          </div>
+
+          <div class="recipe-section">
+            <h3>⏱️ Waktu & Porsi</h3>
+            <div id="timeInfo"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+<section id="chef" class="page kelompok">
+  <h2>Tim Chef</h2>
+
+  <div class="anggota-container">
+    <div class="anggota">
+      <img src="tian.webp">
+      <p class="nama">Christian Adventso</p>
+      <span class="caption">Menjaga konsistensi rasa dan penyajian.</span>
+    </div>
+
+    <div class="anggota">
+      <img src="dion.webp">
+      <p class="nama">Dion Nirodha</p>
+      <span class="caption">Mengatur menu utama dan pelengkap.</span>
+    </div>
+
+    <div class="anggota">
+      <img src="kiarra.webp">
+      <p class="nama">Kiarra Ivana</p>
+      <span class="caption">Ahli burger khas Amerika.</span>
+    </div>
+
+    <div class="anggota">
+      <img src="lia.webp">
+      <p class="nama">Paskalia Aurora</p>
+      <span class="caption">Spesialis kentang goreng renyah.</span>
+    </div>
+
+    <div class="anggota">
+      <img src="vio.jpg">
+      <p class="nama">Xyvio Lauda</p>
+      <span class="caption">Spesialis NYC Cheesecake.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEEDBACK ===== -->
+<section id="komentar" class="page komentar">
+  <h2>Feedback untuk Kami</h2>
+  <p style="text-align: center; color: #666; margin-bottom: 30px;">📝 Bagikan feedback dan saran Anda untuk meningkatkan website kami</p>
+
+  <!-- FEEDBACK FORM (Publik - Tetap Bisa Dikirim) -->
+    <div class="feedback-form">
+      <h3>Kirim Feedback Anda</h3>
+      <p style="text-align: center; color: #999; font-size: 12px; margin-bottom: 15px;">✓ Feedback Anda diterima dan tersimpan dengan aman</p>
+      <div class="form-group">
+        <label for="nama">Nama Anda</label>
+        <input type="text" id="nama" placeholder="Masukkan nama Anda" class="form-input">
+      </div>
+    
+      <div class="form-group">
+        <label for="email">Email (opsional)</label>
+        <input type="email" id="email" placeholder="Masukkan email Anda" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="feedback">Feedback/Saran</label>
+        <textarea id="isiKomentar" placeholder="Tulis feedback atau saran Anda di sini..." class="form-textarea"></textarea>
+      </div>
+
+      <button id="btnKirim" class="btn-kirim">Kirim Feedback</button>
+    </div>
+
+    <!-- ADMIN LOGIN SECTION -->
+    <div class="admin-login-section">
+      <h3>🔐 Panel Admin</h3>
+      <p style="text-align: center; color: #999; font-size: 12px; margin-bottom: 15px;">Hanya admin yang bisa melihat feedback</p>
+      <div class="admin-login-container">
+        <input type="password" id="adminPassword" placeholder="Masukkan password admin" class="admin-password-input">
+        <button id="btnAdminLogin" class="btn-admin-login">Login</button>
+      </div>
+    </div>
+
+    <!-- FEEDBACK LIST (Hidden - Only for Admin) -->
+    <div id="feedbackListSection" class="feedback-list-section" style="display: none;">
+      <div class="admin-header">
+        <h3>📋 Daftar Feedback (Admin Only)</h3>
+        <button id="btnAdminLogout" class="btn-admin-logout">Logout</button>
+      </div>
+      <div id="daftarKomentar" class="daftar-feedback"></div>
+    </div>
+</section>
+
+<!-- JS -->
+<script src="index.js"></script>
+</body>
+</html>
